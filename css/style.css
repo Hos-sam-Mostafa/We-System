@@ -1,0 +1,373 @@
+:root {
+    /* باليت الألوان */
+    --primary: #2D3282;
+    --accent: #5D5FEF;
+    --bg-body: #F0F2F9;
+    --bg-card: #FFFFFF;
+    --text-main: #1B2559;
+    --text-grey: #707EAE;
+    --success: #05CD99;
+    --danger: #EE5D50;
+    --border: #E0E5F2;
+    /* المسافات */
+    --padding-card: 24px;
+    --gap-main: 30px;
+    --radius-main: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark-mode {
+    --bg-body: #0B1437;
+    --bg-card: #111C44;
+    --text-main: #FFFFFF;
+    --text-grey: #A3AED0;
+    --border: #1B254B;
+}
+
+/* الأشكال الضبابية في الخلفية */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1; /* عشان تكون خلف المحتوى */
+    opacity: 0.2;
+    animation: moveBlobs 20s infinite alternate;
+    pointer-events: none;
+}
+
+/* الدائرة الأولى (بنفسجي) */
+body::before {
+    top: -150px;
+    left: -150px;
+    background: var(--accent);
+}
+
+/* الدائرة الثانية (أخضر أو أزرق فاتح) */
+body::after {
+    bottom: -150px;
+    right: -150px;
+    background: var(--success);
+}
+
+/* تغيير شفافية الخلفية في الوضع الليلي */
+.dark-mode::before, .dark-mode::after {
+    opacity: 0.1;
+}
+
+/* خلفية الشبكة المنقطة */
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 40px 40px; /* حجم المربعات */
+    z-index: -2;
+    opacity: 0.5;
+}
+
+/* أنيميشن حركة الخلفية */
+@keyframes moveBlobs {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 50px) scale(1.1); }
+}
+
+/* تحسين شكل الكروت لتناسب الخلفية */
+.class-card, .master-btn, .floor-card, .clock-container {
+    backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+.dark-mode .class-card, .dark-mode .master-btn, .dark-mode .floor-card, .dark-mode .clock-container {
+    background: rgba(17, 28, 68, 0.8) !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    transition:  0.3s;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--primary);
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: var(--transition);
+    z-index: 1000;
+    padding: 20px;
+}
+
+.logo-section {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.main-wrapper {
+    flex: 1;
+    padding: var(--gap-main);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-main);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header & Icons */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.icon-svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    vertical-align: middle;
+}
+
+.clock-container {
+    background: var(--bg-card);
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+#live-time {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Master Global Controls - Redesigned */
+.master-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.master-btn {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    padding: 20px;
+    border-radius: var(--radius-main);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.master-btn:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.master-btn .m-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: var(--transition);
+}
+
+.m-power-icon {
+    background: #FFF5F5;
+    color: var(--danger);
+}
+
+.m-door-icon {
+    background: #F0F7FF;
+    color: #3182CE;
+}
+
+.m-win-icon {
+    background: #F0FFF4;
+    color: var(--success);
+}
+
+/* Active Master States */
+.master-btn.active-power {
+    border-color: var(--danger);
+    background: #FFF5F5;
+}
+
+.master-btn.active-door {
+    border-color: #3182CE;
+    background: #F0F7FF;
+}
+
+.master-btn.active-win {
+    border-color: var(--success);
+    background: #F0FFF4;
+}
+
+/* Floor Selection */
+.floor-cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.floor-card {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg-card);
+    border-radius: var(--radius-main);
+    padding: 20px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.floor-card.active {
+    border: 2px solid var(--accent);
+    background: rgba(93, 95, 239, 0.04);
+    transform: scale(1.02);
+}
+
+/* Classroom Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.class-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-main);
+    padding: var(--padding-card);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.class-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Status Lines */
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.pill {
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pill-on {
+    background: #E6FAF5;
+    color: var(--success);
+}
+
+.pill-off {
+    background: #FEEEEE;
+    color: var(--danger);
+}
+
+/* Control Buttons Group */
+.control-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-body);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.action-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 6px 15px rgba(93, 95, 239, 0.3);
+}
+
+.action-btn:hover:not(.active) {
+    background: #E2E8F0;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-card {
+    animation: slideUp 0.4s ease forwards;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-wrapper {
+        padding: 15px;
+    }
+}
